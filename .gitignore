@@ -33,3 +33,6 @@ go.work.sum
 
 # Mutesting report file
 report.json
+
+# Misc
+.llm-wiki/
