@@ -8,17 +8,17 @@ Follow these steps to add a new tool to the project.
 
 ## 1. Create Tool Modfile
 
-Create a dedicated `*-go.mod` file in `misc/`:
+Create a dedicated `*-go.mod` file in `tools/`:
 
 ```bash
-cd misc
-go mod init -modfile=<tool>-go.mod github.com/WinPooh32/insight/misc
+cd tools
+go mod init -modfile=<tool>-go.mod github.com/WinPooh32/psychic-waddle/tools
 go get -tool -modfile=<tool>-go.mod <module>@latest
 ```
 
 Example for `gofumpt`:
 ```bash
-go mod init -modfile=gofumpt-go.mod github.com/WinPooh32/insight/misc
+go mod init -modfile=gofumpt-go.mod github.com/WinPooh32/psychic-waddle/tools
 go get -tool -modfile=gofumpt-go.mod mvdan.cc/gofumpt@latest
 ```
 
@@ -29,7 +29,7 @@ Add a target in `Makefile` using the `go tool` command:
 ```makefile
 target/name:
 	@echo "Description"
-	@go tool -modfile=misc/<tool>-go.mod <binary> [args]
+	@go tool -modfile=tools/<tool>-go.mod <binary> [args]
 ```
 
 **Important:** Test the command manually first. Some tools don't support `./...` pattern
